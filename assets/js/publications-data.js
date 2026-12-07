@@ -1,6 +1,6 @@
 /**
- * Lab publications, generated from Google Scholar (Amir Safavi-Naeini, user=QviK0DEAAAAJ)
- * by scripts/update-publications.py. Do not edit by hand: put fixes in
+ * Lab publications (Amir Safavi-Naeini), generated from OpenAlex, Crossref, arXiv, and
+ * Google Patents by scripts/update-publications.py. Do not edit by hand: put fixes in
  * scripts/publications-overrides.json and rerun the script.
  */
 window.PUBLICATIONS = [
@@ -32,6 +32,9 @@ window.PUBLICATIONS = [
     "authors": "O.A. Hitchcock, M.P. Maksymowych, K. Pezeshki, T. Makihara, E. Szakiel, C.W. Kiang, D. Rugar, A.H. Safavi-Naeini",
     "title": "Millisecond phonon lifetimes in piezoelectric nanomechanical resonators",
     "journal": "Nature Nanotechnology",
+    "volume": "21",
+    "issue": "11",
+    "pages": "1538–1542",
     "yearLabel": 2026,
     "doi": "10.1038/s41565-026-02289-9",
     "arxiv": "2610.10700",
@@ -40,15 +43,6 @@ window.PUBLICATIONS = [
       "M.P. Maksymowych",
       "K. Pezeshki"
     ]
-  },
-  {
-    "year": 2026,
-    "authors": "A.H. Safavi-Naeini, H.S. Stokowski, A.Y.K. Hwang",
-    "title": "Integrated Frequency Modulated Optical Parametric Oscillator Frequency Combs and Optical Spectroscopy using same",
-    "journal": "US Patent App.",
-    "patent": "19/469,109",
-    "url": "",
-    "yearLabel": 2026
   },
   {
     "year": 2026,
@@ -87,6 +81,9 @@ window.PUBLICATIONS = [
     "authors": "A.Y. Hwang, H.S. Stokowski, L. Qi, D.K. Concepcion, G.H. Ahn, E. Rosenfeld, T. Park, D.J. Dean, M.M. Fejer, A.H. Safavi-Naeini",
     "title": "Ultra-wideband electrically tuned mid-infrared on-chip parametric oscillator",
     "journal": "Nature Photonics",
+    "volume": "20",
+    "issue": "11",
+    "pages": "1333–1339",
     "yearLabel": 2026,
     "doi": "10.1038/s41566-026-01999-9",
     "arxiv": "2604.06673"
@@ -120,6 +117,9 @@ window.PUBLICATIONS = [
     "authors": "M. Yuksel, M.P. Maksymowych, O.A. Hitchcock, F.M. Mayor, N.R. Lee, M.I. Dykman, A.H. Safavi-Naeini, M.L. Roukes",
     "title": "Intrinsic phononic dressed states in a nanomechanical system",
     "journal": "Nature Physics",
+    "volume": "22",
+    "issue": "10",
+    "pages": "1646–1654",
     "yearLabel": 2026,
     "doi": "10.1038/s41567-026-03225-3",
     "arxiv": "2502.18587",
@@ -147,18 +147,6 @@ window.PUBLICATIONS = [
     "journal": "arXiv",
     "arxiv": "2603.25801",
     "yearLabel": 2026
-  },
-  {
-    "year": 2026,
-    "authors": "A. Khalatpour, L. Qi, M.M. Fejer, A.H. Safavi‐Naeini",
-    "title": "Roughness‐Limited Performance in Ultra‐Low‐Loss Lithium Niobate Cavities",
-    "journal": "Advanced Optical Materials",
-    "volume": "14",
-    "issue": "8",
-    "pages": "e02355",
-    "yearLabel": 2026,
-    "doi": "10.1002/adom.202502355",
-    "arxiv": "2505.01913"
   },
   {
     "year": 2026,
@@ -205,6 +193,24 @@ window.PUBLICATIONS = [
     ]
   },
   {
+    "year": 2026,
+    "authors": "S.D. Mishra, R. Trivedi, J. Vuckovic, A.H. Safavi-Naeini",
+    "title": "Optimized quantum transduction",
+    "journal": "US Patent",
+    "patent": "12,699,912",
+    "url": "https://patents.google.com/patent/US12699912B2",
+    "yearLabel": 2026
+  },
+  {
+    "year": 2026,
+    "authors": "A.H. Safavi-Naeini, H.S. Stokowski, A.Y.K. Hwang",
+    "title": "Integrated Frequency Modulated Optical Parametric Oscillator Frequency Combs and Optical Spectroscopy using same",
+    "journal": "US Patent App.",
+    "patent": "19/469,109",
+    "url": "",
+    "yearLabel": 2026
+  },
+  {
     "year": 2025,
     "authors": "C.P. Anderson, G. Scuri, A. Chan, S. Eun, A.D. White, G.H. Ahn, C. Jilly, A. Safavi-Naeini, K. Van Gasse, L. Li, J. Vučković",
     "title": "Quantum critical electro-optic and piezo-electric nonlinearities",
@@ -222,6 +228,34 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2025,
+    "authors": "A. Khalatpour, L. Qi, M.M. Fejer, A.H. Safavi‐Naeini",
+    "title": "Roughness‐Limited Performance in Ultra‐Low‐Loss Lithium Niobate Cavities",
+    "journal": "Advanced Optical Materials",
+    "volume": "14",
+    "issue": "8",
+    "pages": "e02355",
+    "yearLabel": 2025,
+    "doi": "10.1002/adom.202502355",
+    "arxiv": "2505.01913"
+  },
+  {
+    "year": 2025,
+    "authors": "M.P. Maksymowych, M. Yuksel, O.A. Hitchcock, N.R. Lee, F.M. Mayor, W. Jiang, M.L. Roukes, A.H. Safavi-Naeini",
+    "title": "Spectral diffusion of nanomechanical resonators due to single quantum defects",
+    "journal": "Physical Review Applied",
+    "volume": "24",
+    "issue": "4",
+    "pages": "044066",
+    "yearLabel": 2025,
+    "doi": "10.1103/22rx-v855",
+    "arxiv": "2501.08289",
+    "equalContribution": [
+      "M.P. Maksymowych",
+      "M. Yuksel"
+    ]
+  },
+  {
+    "year": 2025,
     "authors": "S. Malik, F.M. Mayor, W. Jiang, H. Oh, C. Padgett, V. Dharod, J. Venkatraman, A.C.B. Jayich, A.H. Safavi-Naeini",
     "title": "Integrated phononic waveguide on thin-film lithium niobate on diamond",
     "journal": "Applied Physics Letters",
@@ -235,17 +269,6 @@ window.PUBLICATIONS = [
       "S. Malik",
       "F.M. Mayor"
     ]
-  },
-  {
-    "year": 2025,
-    "authors": "M.P. Maksymowych, M. Yuksel, O.A. Hitchcock, N.R. Lee, F.M. Mayor, W. Jiang, M.L. Roukes, A.H. Safavi-Naeini",
-    "title": "Spectral diffusion of nanomechanical resonators due to single quantum defects",
-    "journal": "Physical Review Applied",
-    "volume": "24",
-    "issue": "4",
-    "pages": "044066",
-    "yearLabel": 2025,
-    "doi": "10.1103/22rx-v855"
   },
   {
     "year": 2025,
@@ -273,24 +296,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2025,
-    "authors": "J. Mishra, M. Jankowski, A.Y. Hwang, H.S. Stokowski, T.P. McKenna, A.H. Safavi-Naeini, M.M. Fejer",
-    "title": "Ultra-broadband mid-infrared generation in dispersion-engineered thin-film lithium niobate",
-    "journal": "US Patent",
-    "patent": "12,386,237",
-    "url": "https://patents.google.com/patent/US12386237B2/en",
-    "yearLabel": 2025
-  },
-  {
-    "year": 2025,
-    "authors": "A.H. Safavi-Naeini, K. Pezeshki, W. Jiang",
-    "title": "High-throughput single-molecule photoacoustic absorption spectroscopy with nanomechanical oscillators",
-    "journal": "US Patent App.",
-    "patent": "18/965,736",
-    "url": "https://patents.google.com/patent/US20250180467A1/en",
-    "yearLabel": 2025
-  },
-  {
-    "year": 2025,
     "authors": "R.G. Gruenke-Freudenstein, E. Szakiel, G.P. Multani, T. Makihara, A.G. Hayden, A. Khalatpour, E.A. Wollack, A. Akoto-Yeboah, S. Salmani-Rezaie, A.H. Safavi-Naeini",
     "title": "Surface and bulk two-level-system losses in lithium niobate acoustic resonators",
     "journal": "Physical Review Applied",
@@ -300,15 +305,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2025,
     "doi": "10.1103/tgs3-kkw8",
     "arxiv": "2501.08291"
-  },
-  {
-    "year": 2025,
-    "authors": "A.H. Safavi-Naeini",
-    "title": "Control circuit comprising symmetric asymmetric threaded superconducting quantum interference devices (symmetric ATSs)",
-    "journal": "US Patent",
-    "patent": "12,271,783",
-    "url": "https://patents.google.com/patent/US12271783B2/en",
-    "yearLabel": 2025
   },
   {
     "year": 2025,
@@ -330,18 +326,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2025,
-    "authors": "M.P. Maksymowych, M. Yuksel, O.A. Hitchcock, N.R. Lee, F.M. Mayor, W. Jiang, M.L. Roukes, A.H. Safavi-Naeini",
-    "title": "Frequency Fluctuations in Nanomechanical Resonators due to Quantum Defects",
-    "journal": "arXiv",
-    "arxiv": "2501.08289",
-    "yearLabel": 2025,
-    "equalContribution": [
-      "M.P. Maksymowych",
-      "M. Yuksel"
-    ]
-  },
-  {
-    "year": 2025,
     "authors": "T. Makihara, W. Jiang, A.H. Safavi-Naeini",
     "title": "Proposal for superconducting quantum networks using multioctave transduction to lower frequencies",
     "journal": "Physical Review A",
@@ -353,13 +337,31 @@ window.PUBLICATIONS = [
     "arxiv": "2407.20943"
   },
   {
-    "year": 2024,
-    "authors": "H.E.J. Putterman, K. Noh, C. Chamberland, A. Safavi-Naeini, O.J. Painter, P.A. Arriola",
-    "title": "High-fidelity measurement of bosonic modes",
+    "year": 2025,
+    "authors": "J. Mishra, M. Jankowski, A.Y. Hwang, H.S. Stokowski, T.P. McKenna, A.H. Safavi-Naeini, M.M. Fejer",
+    "title": "Ultra-broadband mid-infrared generation in dispersion-engineered thin-film lithium niobate",
+    "journal": "US Patent",
+    "patent": "12,386,237",
+    "url": "https://patents.google.com/patent/US12386237B2/en",
+    "yearLabel": 2025
+  },
+  {
+    "year": 2025,
+    "authors": "A.H. Safavi-Naeini",
+    "title": "Control circuit comprising symmetric asymmetric threaded superconducting quantum interference devices (symmetric ATSs)",
+    "journal": "US Patent",
+    "patent": "12,271,783",
+    "url": "https://patents.google.com/patent/US12271783B2/en",
+    "yearLabel": 2025
+  },
+  {
+    "year": 2025,
+    "authors": "A.H. Safavi-Naeini, K. Pezeshki, W. Jiang",
+    "title": "High-throughput single-molecule photoacoustic absorption spectroscopy with nanomechanical oscillators",
     "journal": "US Patent App.",
-    "patent": "18/781,848",
-    "url": "https://patents.google.com/patent/US20240386304A1/en",
-    "yearLabel": 2024
+    "patent": "18/965,736",
+    "url": "https://patents.google.com/patent/US20250180467A1/en",
+    "yearLabel": 2025
   },
   {
     "year": 2024,
@@ -402,24 +404,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2024,
-    "authors": "O. Atalar, A.H. Safavi-Naeini, M.A. Arbabian",
-    "title": "Optically Isotropic Piezoelectric Resonant Collinear Acousto-Optic Modulator",
-    "journal": "US Patent App.",
-    "patent": "18/429,005",
-    "url": "https://patents.google.com/patent/US20240210744A1/en",
-    "yearLabel": 2024
-  },
-  {
-    "year": 2024,
-    "authors": "O. Atalar, A.H. Safavi-Naeini, M.A. Arbabian",
-    "title": "Mechanically resonant photoelastic modulator for time-of-flight imaging",
-    "journal": "US Patent",
-    "patent": "12,019,160",
-    "url": "https://patents.google.com/patent/US12019160B2/en",
-    "yearLabel": 2024
-  },
-  {
-    "year": 2024,
     "authors": "A.Y. Cleland, E.A. Wollack, A.H. Safavi-Naeini",
     "title": "Studying phonon coherence with a quantum sensor",
     "journal": "Nature Communications",
@@ -429,15 +413,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2024,
     "doi": "10.1038/s41467-024-48306-0",
     "arxiv": "2302.00221"
-  },
-  {
-    "year": 2024,
-    "authors": "A.H. Safavi-Naeini, T.P. McKenna, H.S. Stokowski",
-    "title": "Quantum enhanced optical modulator or sensor",
-    "journal": "US Patent",
-    "patent": "12,007,602",
-    "url": "https://patents.google.com/patent/US12007602B2/en",
-    "yearLabel": 2024
   },
   {
     "year": 2024,
@@ -534,6 +509,63 @@ window.PUBLICATIONS = [
     "arxiv": "2307.16397"
   },
   {
+    "year": 2024,
+    "authors": "O. Atalar, A.H. Safavi-Naeini, M.A. Arbabian",
+    "title": "Mechanically resonant photoelastic modulator for time-of-flight imaging",
+    "journal": "US Patent",
+    "patent": "12,019,160",
+    "url": "https://patents.google.com/patent/US12019160B2/en",
+    "yearLabel": 2024
+  },
+  {
+    "year": 2024,
+    "authors": "A.H. Safavi-Naeini, T.P. McKenna, H.S. Stokowski",
+    "title": "Quantum enhanced optical modulator or sensor",
+    "journal": "US Patent",
+    "patent": "12,007,602",
+    "url": "https://patents.google.com/patent/US12007602B2/en",
+    "yearLabel": 2024
+  },
+  {
+    "year": 2024,
+    "authors": "A.H. Safavi-Naeini, M. Pechal, P. Arrangoiz-Arriola, E.A. Wollack",
+    "title": "Quantum acoustic processor",
+    "journal": "US Patent",
+    "patent": "12,021,507",
+    "url": "https://patents.google.com/patent/US12021507B2",
+    "yearLabel": 2024
+  },
+  {
+    "year": 2024,
+    "authors": "H.E.J. Putterman, K. Noh, C. Chamberland, A. Safavi-Naeini, O.J. Painter, P.A. Arriola",
+    "title": "High-fidelity measurement of bosonic modes",
+    "journal": "US Patent App.",
+    "patent": "18/781,848",
+    "url": "https://patents.google.com/patent/US20240386304A1/en",
+    "yearLabel": 2024
+  },
+  {
+    "year": 2024,
+    "authors": "O. Atalar, A.H. Safavi-Naeini, M.A. Arbabian",
+    "title": "Optically Isotropic Piezoelectric Resonant Collinear Acousto-Optic Modulator",
+    "journal": "US Patent App.",
+    "patent": "18/429,005",
+    "url": "https://patents.google.com/patent/US20240210744A1/en",
+    "yearLabel": 2024
+  },
+  {
+    "year": 2023,
+    "authors": "N.R.A. Lee, Y. Guo, A.Y. Cleland, E.A. Wollack, R.G. Gruenke, T. Makihara, Z. Wang, T. Rajabzadeh, W. Jiang, F.M. Mayor, P. Arrangoiz-Arriola, C.J. Sarabalis, A.H. Safavi-Naeini",
+    "title": "Strong Dispersive Coupling Between a Mechanical Resonator and a Fluxonium Superconducting Qubit",
+    "journal": "PRX Quantum",
+    "volume": "4",
+    "issue": "4",
+    "pages": "040342",
+    "yearLabel": 2023,
+    "doi": "10.1103/prxquantum.4.040342",
+    "arxiv": "2304.13589"
+  },
+  {
     "year": 2023,
     "authors": "D. Riedel, H. Lee, J.F. Herrmann, J. Grzesik, V. Ansari, J.M. Borit, H.S. Stokowski, S. Aghaeimeibodi, H. Lu, P.J. McQuade, N.A. Melosh, Z.X. Shen, A.H. Safavi-Naeini, J. Vučković",
     "title": "Efficient Photonic Integration of Diamond Color Centers and Thin-Film Lithium Niobate",
@@ -553,18 +585,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2023,
-    "authors": "N.R.A. Lee, Y. Guo, A.Y. Cleland, E.A. Wollack, R.G. Gruenke, T. Makihara, Z. Wang, T. Rajabzadeh, W. Jiang, F.M. Mayor, P. Arrangoiz-Arriola, C.J. Sarabalis, A.H. Safavi-Naeini",
-    "title": "Strong Dispersive Coupling Between a Mechanical Resonator and a Fluxonium Superconducting Qubit",
-    "journal": "PRX Quantum",
-    "volume": "4",
-    "issue": "4",
-    "pages": "040342",
-    "yearLabel": 2023,
-    "doi": "10.1103/prxquantum.4.040342",
-    "arxiv": "2304.13589"
-  },
-  {
-    "year": 2023,
     "authors": "A.Y. Hwang, H.S. Stokowski, T. Park, M. Jankowski, T.P. McKenna, C. Langrock, J. Mishra, V. Ansari, M.M. Fejer, A.H. Safavi-Naeini",
     "title": "Mid-infrared spectroscopy with a broadly tunable thin-film lithium niobate optical parametric oscillator",
     "journal": "Optica",
@@ -574,22 +594,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2023,
     "doi": "10.1364/optica.502487",
     "arxiv": "2307.04199"
-  },
-  {
-    "year": 2023,
-    "authors": "W. Jiang, F.M. Mayor, S. Malik, R. Van Laer, T.P. McKenna, R.N. Patel, J.D. Witmer, A.H. Safavi-Naeini",
-    "title": "Optically heralded microwave photon addition",
-    "journal": "Nature Physics",
-    "volume": "19",
-    "issue": "10",
-    "pages": "1423–1428",
-    "yearLabel": 2023,
-    "doi": "10.1038/s41567-023-02129-w",
-    "arxiv": "2210.10739",
-    "equalContribution": [
-      "W. Jiang",
-      "F.M. Mayor"
-    ]
   },
   {
     "year": 2023,
@@ -615,6 +619,22 @@ window.PUBLICATIONS = [
     "arxiv": "2304.13592",
     "equalContribution": [
       "S. Malik",
+      "W. Jiang",
+      "F.M. Mayor"
+    ]
+  },
+  {
+    "year": 2023,
+    "authors": "W. Jiang, F.M. Mayor, S. Malik, R. Van Laer, T.P. McKenna, R.N. Patel, J.D. Witmer, A.H. Safavi-Naeini",
+    "title": "Optically heralded microwave photon addition",
+    "journal": "Nature Physics",
+    "volume": "19",
+    "issue": "10",
+    "pages": "1423–1428",
+    "yearLabel": 2023,
+    "doi": "10.1038/s41567-023-02129-w",
+    "arxiv": "2210.10739",
+    "equalContribution": [
       "W. Jiang",
       "F.M. Mayor"
     ]
@@ -659,24 +679,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2022,
     "doi": "10.1364/oe.476970",
     "arxiv": "2204.04745"
-  },
-  {
-    "year": 2022,
-    "authors": "A.H. Safavi-Naeini, C.J. Sarabalis, J.D. Witmer, P.A. Arriola, R.F.J. Van Laer",
-    "title": "Acousto-optic beam steering system",
-    "journal": "US Patent",
-    "patent": "11,520,213",
-    "url": "https://patents.google.com/patent/US11520213B2/en",
-    "yearLabel": 2022
-  },
-  {
-    "year": 2022,
-    "authors": "S.D. Mishra, R. Trivedi, J. Vuckovic, A.H. Safavi-Naeini",
-    "title": "Optimized quantum transduction",
-    "journal": "US Patent App.",
-    "patent": "17/715,748",
-    "url": "https://patents.google.com/patent/US20220327415A1/en",
-    "yearLabel": 2022
   },
   {
     "year": 2022,
@@ -741,15 +743,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2022,
     "doi": "10.1364/ol.455046",
     "arxiv": "2108.06398"
-  },
-  {
-    "year": 2022,
-    "authors": "P.A. Arriola, A. Safavi-Naeini, O.J. Painter, C. Hann, F. Brandao, K. Noh, J.K. Iverson, H.E.J. Putterman, C. Chamberland, E. Campbell",
-    "title": "Fault-tolerant quantum hardware using hybrid acoustic-electrical qubits",
-    "journal": "US Patent",
-    "patent": "11,321,627",
-    "url": "https://patents.google.com/patent/US11321627B1/en",
-    "yearLabel": 2022
   },
   {
     "year": 2022,
@@ -823,15 +816,22 @@ window.PUBLICATIONS = [
     "arxiv": "2102.03323"
   },
   {
-    "year": 2021,
-    "authors": "C. Op de Beeck, F.M. Mayor, S. Cuyvers, S. Poelman, J.F. Herrmann, O. Atalar, T.P. McKenna, B. Haq, W. Jiang, J.D. Witmer, G. Roelkens, A.H. Safavi-Naeini, R. Van Laer, B. Kuyken",
-    "title": "III/V-on-lithium niobate amplifiers and lasers",
-    "journal": "Optica",
-    "volume": "8",
-    "issue": "10",
-    "pages": "1288",
-    "yearLabel": 2021,
-    "doi": "10.1364/optica.438620"
+    "year": 2022,
+    "authors": "A.H. Safavi-Naeini, C.J. Sarabalis, J.D. Witmer, P.A. Arriola, R.F.J. Van Laer",
+    "title": "Acousto-optic beam steering system",
+    "journal": "US Patent",
+    "patent": "11,520,213",
+    "url": "https://patents.google.com/patent/US11520213B2/en",
+    "yearLabel": 2022
+  },
+  {
+    "year": 2022,
+    "authors": "P.A. Arriola, A. Safavi-Naeini, O.J. Painter, C. Hann, F. Brandao, K. Noh, J.K. Iverson, H.E.J. Putterman, C. Chamberland, E. Campbell",
+    "title": "Fault-tolerant quantum hardware using hybrid acoustic-electrical qubits",
+    "journal": "US Patent",
+    "patent": "11,321,627",
+    "url": "https://patents.google.com/patent/US11321627B1/en",
+    "yearLabel": 2022
   },
   {
     "year": 2021,
@@ -851,6 +851,17 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2021,
+    "authors": "C. Op de Beeck, F.M. Mayor, S. Cuyvers, S. Poelman, J.F. Herrmann, O. Atalar, T.P. McKenna, B. Haq, W. Jiang, J.D. Witmer, G. Roelkens, A.H. Safavi-Naeini, R. Van Laer, B. Kuyken",
+    "title": "III/V-on-lithium niobate amplifiers and lasers",
+    "journal": "Optica",
+    "volume": "8",
+    "issue": "10",
+    "pages": "1288",
+    "yearLabel": 2021,
+    "doi": "10.1364/optica.438620"
+  },
+  {
+    "year": 2021,
     "authors": "R.N. Patel, T.P. McKenna, Z. Wang, J.D. Witmer, W. Jiang, R. Van Laer, C.J. Sarabalis, A.H. Safavi-Naeini",
     "title": "Room-Temperature Mechanical Resonator with a Single Added or Subtracted Phonon",
     "journal": "Physical Review Letters",
@@ -860,54 +871,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2021,
     "doi": "10.1103/physrevlett.127.133602",
     "arxiv": "2102.04017"
-  },
-  {
-    "year": 2021,
-    "authors": "A.H. Safavi-Naeini, M. Pechal, P. Arrangoiz-Arriola, E.A. Wollack",
-    "title": "Quantum Acoustic Processor",
-    "journal": "US Patent App.",
-    "patent": "16/551,004",
-    "url": "https://patents.google.com/patent/US20210281241A1/en",
-    "yearLabel": 2021
-  },
-  {
-    "year": 2021,
-    "authors": "J. Mishra, T.P. McKenna, E. Ng, H.S. Stokowski, M. Jankowski, C. Langrock, D. Heydari, H. Mabuchi, M.M. Fejer, A.H. Safavi-Naeini",
-    "title": "Mid-infrared nonlinear optics in thin-film lithium niobate on sapphire",
-    "journal": "Optica",
-    "volume": "8",
-    "issue": "6",
-    "pages": "921",
-    "yearLabel": 2021,
-    "doi": "10.1364/optica.427428",
-    "arxiv": "2104.05990",
-    "equalContribution": [
-      "J. Mishra",
-      "T.P. McKenna",
-      "E. Ng",
-      "H.S. Stokowski"
-    ]
-  },
-  {
-    "year": 2021,
-    "authors": "A.H. Safavi-Naeini, C.J. Sarabalis, J.D. Witmer, P.A. Arriola, R.F. Van Laer",
-    "title": "Acousto-optic beam steering system",
-    "journal": "US Patent",
-    "patent": "11,029,578",
-    "url": "https://patents.google.com/patent/US11029578B2/en",
-    "yearLabel": 2021
-  },
-  {
-    "year": 2021,
-    "authors": "J. Wang, J.F. Herrmann, J.D. Witmer, A.H. Safavi-Naeini, S. Fan",
-    "title": "Photonic Modal Circulator Using Temporal Refractive-Index Modulation with Spatial Inversion Symmetry",
-    "journal": "Physical Review Letters",
-    "volume": "126",
-    "issue": "19",
-    "pages": "193901",
-    "yearLabel": 2021,
-    "doi": "10.1103/physrevlett.126.193901",
-    "arxiv": "2105.04679"
   },
   {
     "year": 2021,
@@ -927,6 +890,18 @@ window.PUBLICATIONS = [
       "J.A. Hines",
       "S.V. Rajagopal"
     ]
+  },
+  {
+    "year": 2021,
+    "authors": "J. Wang, J.F. Herrmann, J.D. Witmer, A.H. Safavi-Naeini, S. Fan",
+    "title": "Photonic Modal Circulator Using Temporal Refractive-Index Modulation with Spatial Inversion Symmetry",
+    "journal": "Physical Review Letters",
+    "volume": "126",
+    "issue": "19",
+    "pages": "193901",
+    "yearLabel": 2021,
+    "doi": "10.1103/physrevlett.126.193901",
+    "arxiv": "2105.04679"
   },
   {
     "year": 2021,
@@ -981,6 +956,33 @@ window.PUBLICATIONS = [
     ]
   },
   {
+    "year": 2021,
+    "authors": "J. Mishra, T.P. McKenna, E. Ng, H.S. Stokowski, M. Jankowski, C. Langrock, D. Heydari, H. Mabuchi, M.M. Fejer, A.H. Safavi-Naeini",
+    "title": "Mid-infrared nonlinear optics in thin-film lithium niobate on sapphire",
+    "journal": "Optica",
+    "volume": "8",
+    "issue": "6",
+    "pages": "921",
+    "yearLabel": 2021,
+    "doi": "10.1364/optica.427428",
+    "arxiv": "2104.05990",
+    "equalContribution": [
+      "J. Mishra",
+      "T.P. McKenna",
+      "E. Ng",
+      "H.S. Stokowski"
+    ]
+  },
+  {
+    "year": 2021,
+    "authors": "A.H. Safavi-Naeini, C.J. Sarabalis, J.D. Witmer, P.A. Arriola, R.F. Van Laer",
+    "title": "Acousto-optic beam steering system",
+    "journal": "US Patent",
+    "patent": "11,029,578",
+    "url": "https://patents.google.com/patent/US11029578B2/en",
+    "yearLabel": 2021
+  },
+  {
     "year": 2020,
     "authors": "T.P. McKenna, J.D. Witmer, R.N. Patel, W. Jiang, R. Van Laer, P. Arrangoiz-Arriola, E.A. Wollack, J.F. Herrmann, A.H. Safavi-Naeini",
     "title": "Cryogenic microwave-to-optical conversion using a triply resonant lithium-niobate-on-sapphire transducer",
@@ -1026,18 +1028,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2020,
-    "authors": "J.D. Witmer, T.P. McKenna, P. Arrangoiz-Arriola, R. Van Laer, E. Alex Wollack, F. Lin, A.K.Y. Jen, J. Luo, A.H. Safavi-Naeini",
-    "title": "A silicon‐organic hybrid platform for quantum microwave-to-optical transduction",
-    "journal": "Quantum Science and Technology",
-    "volume": "5",
-    "issue": "3",
-    "pages": "034004",
-    "yearLabel": 2020,
-    "doi": "10.1088/2058-9565/ab7eed",
-    "arxiv": "1912.10346"
-  },
-  {
-    "year": 2020,
     "authors": "N.R.A. Lee, M. Pechal, E.A. Wollack, P. Arrangoiz-Arriola, Z. Wang, A.H. Safavi-Naeni",
     "title": "Propagation of microwave photons along a synthetic dimension",
     "journal": "Physical Review A",
@@ -1050,6 +1040,18 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2020,
+    "authors": "J.D. Witmer, T.P. McKenna, P. Arrangoiz-Arriola, R. Van Laer, E. Alex Wollack, F. Lin, A.K.Y. Jen, J. Luo, A.H. Safavi-Naeini",
+    "title": "A silicon‐organic hybrid platform for quantum microwave-to-optical transduction",
+    "journal": "Quantum Science and Technology",
+    "volume": "5",
+    "issue": "3",
+    "pages": "034004",
+    "yearLabel": 2020,
+    "doi": "10.1088/2058-9565/ab7eed",
+    "arxiv": "1912.10346"
+  },
+  {
+    "year": 2020,
     "authors": "W. Jiang, C.J. Sarabalis, Y.D. Dahmani, R.N. Patel, F.M. Mayor, T.P. McKenna, R. Van Laer, A.H. Safavi-Naeini",
     "title": "Efficient bidirectional piezo-optomechanical transduction between microwave and optical frequency",
     "journal": "Nature Communications",
@@ -1059,17 +1061,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2020,
     "doi": "10.1038/s41467-020-14863-3",
     "arxiv": "1909.04627"
-  },
-  {
-    "year": 2020,
-    "authors": "C.J. Sarabalis, Y.D. Dahmani, A.Y. Cleland, A.H. Safavi-Naeini",
-    "title": "S-band delay lines in suspended lithium niobate",
-    "journal": "Journal of Applied Physics",
-    "volume": "127",
-    "issue": "5",
-    "pages": "054501",
-    "yearLabel": 2020,
-    "doi": "10.1063/1.5126428"
   },
   {
     "year": 2020,
@@ -1086,6 +1077,26 @@ window.PUBLICATIONS = [
       "Y.D. Dahmani",
       "C.J. Sarabalis"
     ]
+  },
+  {
+    "year": 2020,
+    "authors": "C.J. Sarabalis, Y.D. Dahmani, A.Y. Cleland, A.H. Safavi-Naeini",
+    "title": "S-band delay lines in suspended lithium niobate",
+    "journal": "Journal of Applied Physics",
+    "volume": "127",
+    "issue": "5",
+    "pages": "054501",
+    "yearLabel": 2020,
+    "doi": "10.1063/1.5126428"
+  },
+  {
+    "year": 2020,
+    "authors": "J.D. Witmer, P. Arrangoiz-Arriola, J.T. Hill, A.H. Safavi-Naeini, T.P. McKenna",
+    "title": "Doubly-resonant electro-optic conversion using a superconducting microwave resonator",
+    "journal": "US Patent",
+    "patent": "10,782,590",
+    "url": "https://patents.google.com/patent/US10782590B2",
+    "yearLabel": 2020
   },
   {
     "year": 2019,
@@ -1140,20 +1151,6 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2019,
-    "authors": "T.P. McKenna, R.N. Patel, J.D. Witmer, R. Van Laer, J.A. Valery, A.H. Safavi-Naeini",
-    "title": "Alignment-free cryogenic optical coupling to an optomechanical crystal",
-    "journal": "arXiv",
-    "arxiv": "1904.05293",
-    "yearLabel": 2019,
-    "equalContribution": [
-      "T.P. McKenna",
-      "R.N. Patel",
-      "J.D. Witmer",
-      "R. Van Laer"
-    ]
-  },
-  {
-    "year": 2019,
     "authors": "Z. Wang, M. Pechal, E.A. Wollack, P. Arrangoiz-Arriola, M. Gao, N.R. Lee, A.H. Safavi-Naeini",
     "title": "Quantum Dynamics of a Few-Photon Parametric Oscillator",
     "journal": "Physical Review X",
@@ -1170,14 +1167,25 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2019,
-    "authors": "J.V. Cady, O. Michel, K.W. Lee, R.N. Patel, C.J. Sarabalis, A.H. Safavi-Naeini, A.C. Bleszynski Jayich",
-    "title": "Diamond optomechanical crystals with embedded nitrogen-vacancy centers",
-    "journal": "Quantum Science and Technology",
-    "volume": "4",
-    "issue": "2",
-    "pages": "024009",
+    "authors": "C.J. Sarabalis, Y.D. Dahmani, A.Y. Cleland, A.H. Safavi-Naeini",
+    "title": "The role of resonance and bandgaps in high keff² transducers",
+    "journal": "arXiv",
+    "arxiv": "1904.04981",
+    "yearLabel": 2019
+  },
+  {
+    "year": 2019,
+    "authors": "T.P. McKenna, R.N. Patel, J.D. Witmer, R. Van Laer, J.A. Valery, A.H. Safavi-Naeini",
+    "title": "Alignment-free cryogenic optical coupling to an optomechanical crystal",
+    "journal": "arXiv",
+    "arxiv": "1904.05293",
     "yearLabel": 2019,
-    "doi": "10.1088/2058-9565/ab043e"
+    "equalContribution": [
+      "T.P. McKenna",
+      "R.N. Patel",
+      "J.D. Witmer",
+      "R. Van Laer"
+    ]
   },
   {
     "year": 2019,
@@ -1193,6 +1201,18 @@ window.PUBLICATIONS = [
   },
   {
     "year": 2019,
+    "authors": "J.V. Cady, O. Michel, K.W. Lee, R.N. Patel, C.J. Sarabalis, A.H. Safavi-Naeini, A.C. Bleszynski Jayich",
+    "title": "Diamond optomechanical crystals with embedded nitrogen-vacancy centers",
+    "journal": "Quantum Science and Technology",
+    "volume": "4",
+    "issue": "2",
+    "pages": "024009",
+    "yearLabel": 2019,
+    "doi": "10.1088/2058-9565/ab043e",
+    "arxiv": "1811.04275"
+  },
+  {
+    "year": 2019,
     "authors": "A.H. Safavi-Naeini, D. Van Thourhout, R. Baets, R. Van Laer",
     "title": "Controlling phonons and photons at the wavelength scale: integrated photonics meets integrated phononics",
     "journal": "Optica",
@@ -1202,18 +1222,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2019,
     "doi": "10.1364/optica.6.000213",
     "arxiv": "1810.03217"
-  },
-  {
-    "year": 2019,
-    "authors": "M. Pechal, P. Arrangoiz-Arriola, A.H. Safavi-Naeini",
-    "title": "Superconducting circuit quantum computing with nanomechanical resonators as storage",
-    "journal": "Quantum Science and Technology",
-    "volume": "4",
-    "issue": "1",
-    "pages": "015006",
-    "yearLabel": 2019,
-    "doi": "10.1088/2058-9565/aadc6c",
-    "arxiv": "1808.08216"
   },
   {
     "year": 2018,
@@ -1230,6 +1238,18 @@ window.PUBLICATIONS = [
       "E.J. Davis",
       "Z. Wang"
     ]
+  },
+  {
+    "year": 2018,
+    "authors": "M. Pechal, P. Arrangoiz-Arriola, A.H. Safavi-Naeini",
+    "title": "Superconducting circuit quantum computing with nanomechanical resonators as storage",
+    "journal": "Quantum Science and Technology",
+    "volume": "4",
+    "issue": "1",
+    "pages": "015006",
+    "yearLabel": 2018,
+    "doi": "10.1088/2058-9565/aadc6c",
+    "arxiv": "1808.08216"
   },
   {
     "year": 2018,
@@ -1296,25 +1316,16 @@ window.PUBLICATIONS = [
     "arxiv": "1804.03625"
   },
   {
-    "year": 2018,
-    "authors": "J.D. Witmer, P. Arrangoiz-Arriola, J.T. Hill, A.H. Safavi-Naeini, T.P. McKenna",
-    "title": "Doubly-resonant electro-optic conversion using a superconducting microwave resonator",
-    "journal": "US Patent App.",
-    "patent": "15/791,105",
-    "url": "https://patents.google.com/patent/US20180113373A1/en",
-    "yearLabel": 2018
-  },
-  {
-    "year": 2018,
-    "authors": "J.D. Witmer, J.A. Valery, P. Arrangoiz-Arriola, C.J. Sarabalis, J.T. Hill, A.H. Safavi-Naeini",
-    "title": "High-Q photonic resonators and electro-optic coupling using silicon-on-lithium-niobate",
-    "journal": "Scientific Reports",
-    "volume": "7",
-    "issue": "1",
-    "pages": "46313",
-    "yearLabel": 2018,
-    "doi": "10.1038/srep46313",
-    "arxiv": "1612.02421"
+    "year": 2017,
+    "authors": "R.N. Patel, C.J. Sarabalis, W. Jiang, J.T. Hill, A.H. Safavi-Naeini",
+    "title": "Engineering Phonon Leakage in Nanomechanical Resonators",
+    "journal": "Physical Review Applied",
+    "volume": "8",
+    "issue": "4",
+    "pages": "041001",
+    "yearLabel": 2017,
+    "doi": "10.1103/physrevapplied.8.041001",
+    "arxiv": "1705.07869"
   },
   {
     "year": 2017,
@@ -1327,18 +1338,6 @@ window.PUBLICATIONS = [
     "yearLabel": 2017,
     "doi": "10.1103/physreva.96.042305",
     "arxiv": "1706.05368"
-  },
-  {
-    "year": 2017,
-    "authors": "R.N. Patel, C.J. Sarabalis, W. Jiang, J.T. Hill, A.H. Safavi-Naeini",
-    "title": "Engineering Phonon Leakage in Nanomechanical Resonators",
-    "journal": "Physical Review Applied",
-    "volume": "8",
-    "issue": "4",
-    "pages": "041001",
-    "yearLabel": 2017,
-    "doi": "10.1103/physrevapplied.8.041001",
-    "arxiv": "1705.07869"
   },
   {
     "year": 2017,
@@ -1363,6 +1362,18 @@ window.PUBLICATIONS = [
     "yearLabel": 2017,
     "doi": "10.1038/ncomms15886",
     "arxiv": "1608.05946"
+  },
+  {
+    "year": 2017,
+    "authors": "J.D. Witmer, J.A. Valery, P. Arrangoiz-Arriola, C.J. Sarabalis, J.T. Hill, A.H. Safavi-Naeini",
+    "title": "High-Q photonic resonators and electro-optic coupling using silicon-on-lithium-niobate",
+    "journal": "Scientific Reports",
+    "volume": "7",
+    "issue": "1",
+    "pages": "46313",
+    "yearLabel": 2017,
+    "doi": "10.1038/srep46313",
+    "arxiv": "1612.02421"
   },
   {
     "year": 2017,

@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
-"""Regenerate assets/js/publications-data.js from Amir Safavi-Naeini's Google Scholar profile.
+"""Regenerate assets/js/publications-data.js from Amir Safavi-Naeini's publication record.
 
 Usage:
     python scripts/update-publications.py            # fetch, enrich, write
     python scripts/update-publications.py --dry-run  # print what would change
 
-Google Scholar is the source of truth for which papers appear. Each Scholar entry
-is kept only if it is a journal article (verified against Crossref), an arXiv
-preprint that has not been published yet, or a US patent (pending applications
-only when no granted patent has the same title). Conference abstracts,
-proceedings, corrections, and cover-art entries are dropped. Crossref and arXiv
-supply full author lists, DOIs, volume/pages, and arXiv IDs; Scholar's detail
-pages supply full patent inventor lists. Equal-contribution authors ("contributed equally")
-are read from PubMed's equal-contribution flags (published version), falling back
-to each paper's arXiv LaTeX source, and marked with an asterisk.
+OpenAlex (author A5067600960, linked to Amir's ORCID) decides which papers appear;
+set OPENALEX_API_KEY to use a free key (https://openalex.org/settings/api). Each work is
+kept only if it is a journal article (verified against Crossref) or an arXiv preprint
+that has not been published yet. Conference abstracts, proceedings, corrections, and
+cover-art entries are dropped. Patents are carried forward from the current list (no
+free patent search allows scripts); add new ones under "patents" in the overrides.
+Pending applications show only until a granted patent has the same title. Crossref and arXiv supply
+full author lists, DOIs, volume/pages, and arXiv IDs. Equal-contribution authors
+("contributed equally") are read from PubMed's equal-contribution flags (published
+version), falling back to each paper's arXiv LaTeX source, and marked with an asterisk.
 
-Hand fixes go in scripts/publications-overrides.json. Crossref lookups are
-cached in scripts/publications-cache.json so weekly runs only query new entries.
+Hand fixes go in scripts/publications-overrides.json. Lookups are cached in
+scripts/publications-cache.json so daily runs only query new entries.
 
-Google Scholar blocks automated access intermittently. On any fetch failure, or
-if the result looks truncated, the script exits non-zero without writing.
+On any fetch failure, or if the result looks truncated, the script exits non-zero
+without writing.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import datetime
 import difflib
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -40,7 +42,7 @@ from pathlib import Path
 
 from equal_contribution import equal_contributors, source_texts
 
-SCHOLAR_USER = "QviK0DEAAAAJ"
+OPENALEX_AUTHOR = "A5067600960"  # Amir H. Safavi-Naeini, ORCID 0000-0001-6176-1274
 FIRST_YEAR = 2016
 ARXIV_AUTHOR = "Safavi-Naeini"
 CROSSREF_MAILTO = "linqs-website@stanford.edu"
@@ -50,10 +52,6 @@ DATA_JS = ROOT / "assets/js/publications-data.js"
 CACHE = ROOT / "scripts/publications-cache.json"
 OVERRIDES = ROOT / "scripts/publications-overrides.json"
 
-BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/129.0 Safari/537.36"
-)
 API_UA = f"LINQS-website/1.0 (mailto:{CROSSREF_MAILTO})"
 
 TITLE_MATCH = 0.9
@@ -68,9 +66,9 @@ SKIP_TITLE = re.compile(
     r"|\(vol\.? \d+, pg\.? \d+, \d{4}\)\s*$",  # erratum: "... (vol 58, pg 2235, 2019)"
     re.IGNORECASE,
 )
-PATENT_VENUE = re.compile(r"^(US Patent(?: App\.)?)\s+([\d,/]+)")
 CONFERENCE_JOURNAL = re.compile(r"web of conferences|proceedings|conference series", re.IGNORECASE)
-ARXIV_VENUE = re.compile(r"arXiv:(\d{4}\.\d{4,5}|[a-z\-]+/\d{7})", re.IGNORECASE)
+ARXIV_ID = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5}|[a-z\-]+/\d{7})|10\.48550/arxiv\.(\d{4}\.\d{4,5})", re.IGNORECASE)
+
 
 
 # --------------------------------------------------------------------------- fetch
@@ -80,13 +78,6 @@ def get(url: str, ua: str, retries: int = 3) -> bytes:
     for attempt in range(retries):
         try:
             headers = {"User-Agent": ua}
-            if ua == BROWSER_UA:
-                headers.update(
-                    {
-                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                        "Accept-Language": "en-US,en;q=0.9",
-                    }
-                )
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.read()
@@ -97,83 +88,48 @@ def get(url: str, ua: str, retries: int = 3) -> bytes:
     raise AssertionError("unreachable")
 
 
-def fetch_scholar() -> list[dict]:
-    rows: list[dict] = []
-    for start in range(0, 3000, 100):
+def fetch_openalex() -> list[dict]:
+    works: list[dict] = []
+    cursor = "*"
+    while cursor:
         params = {
-            "hl": "en",
-            "user": SCHOLAR_USER,
-            "view_op": "list_works",
-            "sortby": "pubdate",
-            "cstart": str(start),
-            "pagesize": "100",
+            "filter": f"authorships.author.id:{OPENALEX_AUTHOR},publication_year:>{FIRST_YEAR - 1}",
+            "select": "id,doi,title,type,publication_year,publication_date,locations",
+            "per-page": "200",
+            "cursor": cursor,
+            "mailto": CROSSREF_MAILTO,
         }
-        page = get(
-            "https://scholar.google.com/citations?" + urllib.parse.urlencode(params),
-            BROWSER_UA,
-        ).decode("utf-8", errors="replace")
-        if start == 0 and "gsc_a_tr" not in page:
-            raise RuntimeError("Scholar returned no publication rows (likely a CAPTCHA page)")
-        page_rows = re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page, flags=re.DOTALL)
-        for row in page_rows:
-            link = re.search(r'citation_for_view=([^"&]+)[^"]*" class="gsc_a_at">(.*?)</a>', row, re.DOTALL)
-            if not link:
-                continue
-            gray = re.findall(r'<div class="gs_gray">(.*?)</div>', row, re.DOTALL)
-            year = re.search(r'gsc_a_h gsc_a_hc gs_ibl">(\d*)<', row)
-            rows.append(
+        if os.environ.get("OPENALEX_API_KEY"):
+            params["api_key"] = os.environ["OPENALEX_API_KEY"]
+        data = json.loads(get("https://api.openalex.org/works?" + urllib.parse.urlencode(params), API_UA))
+        for w in data["results"]:
+            doi = (w.get("doi") or "").removeprefix("https://doi.org/").lower()
+            links = [doi] + [l.get(k) or "" for l in w.get("locations") or [] for k in ("landing_page_url", "pdf_url")]
+            arxiv = next((m.group(1) or m.group(2) for m in map(ARXIV_ID.search, links) if m), None)
+            works.append(
                 {
-                    "id": html.unescape(link.group(1)),
-                    "title": clean(link.group(2)),
-                    "authors": clean(gray[0]) if gray else "",
-                    "venue": clean(gray[1]) if len(gray) > 1 else "",
-                    "year": int(year.group(1)) if year and year.group(1) else None,
+                    "id": w["id"].rsplit("/", 1)[-1],
+                    "title": clean(w.get("title") or ""),
+                    "type": w.get("type") or "",
+                    "year": w.get("publication_year"),
+                    "date": w.get("publication_date") or "",
+                    "doi": "" if doi.startswith("10.48550/") else doi,
+                    "arxiv": arxiv,
                 }
             )
-        if len(page_rows) < 100:
-            break
-        time.sleep(3)
-    return rows
+        cursor = data["meta"].get("next_cursor")
+    if len(works) < 50:
+        raise RuntimeError(f"OpenAlex returned only {len(works)} works")
+    return works
 
 
-def fetch_patent(scholar_id: str) -> dict:
-    params = {
-        "view_op": "view_citation",
-        "hl": "en",
-        "user": SCHOLAR_USER,
-        "citation_for_view": scholar_id,
-    }
-    page = get(
-        "https://scholar.google.com/citations?" + urllib.parse.urlencode(params),
-        BROWSER_UA,
-    ).decode("utf-8", errors="replace")
-    fields = {
-        clean(k): clean(v)
-        for k, v in re.findall(
-            r'<div class="gsc_oci_field">(.*?)</div><div class="gsc_oci_value"[^>]*>(.*?)</div>', page, re.DOTALL
-        )
-    }
-    if "Inventors" not in fields:
-        raise RuntimeError(f"Scholar patent page {scholar_id} has no inventors (likely a CAPTCHA or verification page)")
-    link = re.search(r'class="gsc_oci_title_link" href="([^"]+)"', page)
-    return {
-        "inventors": [n.strip() for n in fields["Inventors"].split(",") if n.strip()],
-        "url": html.unescape(link.group(1)) if link else "",
-    }
-
-
-def listing_names(line: str) -> list[str]:
-    """Split a Scholar listing author line ("AH Safavi-Naeini, HS Stokowski, ...").
-
-    Scholar runs initials together ("AH"); space them out ("A H") so initials() keeps each one.
-    """
-    names = []
-    for name in (n.strip() for n in line.split(",")):
-        if name:
-            words = name.split()
-            given = [" ".join(w) if w.isalpha() and w.isupper() and len(w) <= 4 else w for w in words[:-1]]
-            names.append(" ".join(given + words[-1:]))
-    return names
+def previous_patents() -> list[dict]:
+    """The patents already on the site. No free patent search allows scripts, so the list
+    is carried forward and new patents are added by hand under "patents" in the overrides."""
+    if not DATA_JS.exists():
+        return []
+    entries = json.loads(DATA_JS.read_text().split("window.PUBLICATIONS = ", 1)[1].rstrip().rstrip(";"))
+    return [e for e in entries if e.get("patent")]
 
 
 def fetch_arxiv() -> list[dict]:
@@ -192,6 +148,7 @@ def fetch_arxiv() -> list[dict]:
                 "authors": [clean(a.findtext("a:name", "", ns)) for a in entry.findall("a:author", ns)],
                 "doi": (entry.findtext("x:doi", "", ns) or "").strip().lower(),
                 "year": int(entry.findtext("a:published", "0", ns)[:4]),
+                "date": entry.findtext("a:published", "", ns)[:10],
             }
         )
     if not papers:
@@ -204,33 +161,20 @@ CROSSREF_FIELDS = (
 )
 
 
-def crossref_search(text: str, field: str = "bibliographic", author: str | None = ARXIV_AUTHOR) -> list[dict]:
-    params = {
-        f"query.{field}": text,
-        "rows": "5",
-        "select": CROSSREF_FIELDS,
-        "mailto": CROSSREF_MAILTO,
-    }
-    if author:
-        params["query.author"] = author
-    query = urllib.parse.urlencode(params)
-    data = json.loads(get("https://api.crossref.org/works?" + query, API_UA))
-    return data["message"]["items"]
-
-
 def crossref_doi(doi: str) -> dict | None:
     try:
         data = json.loads(get("https://api.crossref.org/works/" + urllib.parse.quote(doi), API_UA))
     except Exception:  # noqa: BLE001
         return None
-    return data["message"]
+    # Keep only the fields the script uses; full records carry long reference lists.
+    return {k: v for k, v in data["message"].items() if k in CROSSREF_FIELDS.split(",")}
 
 
 # ------------------------------------------------------------------------- helpers
 
 
 def clean(text: str) -> str:
-    # Scholar draws math in titles as inline SVG; keep its text label.
+    # Some sources draw math in titles as inline SVG; keep its text label.
     text = re.sub(r'<svg[^>]*aria-label="([^"]*)".*?</svg>', r"\1", text or "", flags=re.DOTALL)
     text = re.sub(r"<[^>]+>", "", text)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
@@ -317,126 +261,58 @@ def is_journal_article(item: dict | None) -> bool:
 # --------------------------------------------------------------------------- build
 
 
-def matches_venue(item: dict, venue: str) -> bool:
-    """True if Scholar's venue string ("Nature 520 (7548), 522-525, 2015") cites this item."""
-    journal = clean((item.get("container-title") or [""])[0])
-    first_page = re.split(r"[-–]", item.get("page") or item.get("article-number") or "")[0]
-    return bool(
-        item.get("volume")
-        and first_page
-        and similar(journal, re.split(r"\s\d", venue)[0]) >= 0.8
-        and re.search(rf"(^|\D){re.escape(item['volume'])}(\D|$)", venue)
-        and re.search(rf"(^|\D){re.escape(first_page)}(\D|$)", venue)
-    )
-
-
-def resolve_crossref(row: dict, cache: dict) -> dict | None:
-    key = f"{norm(row['title'])}|{norm(row['venue'])}"
-    if key not in cache:
-        cache[key] = None
-        # The author-weighted search misses big multi-author papers, so fall back to a
-        # title-only search, then to title + venue for entries whose Scholar title is garbled.
-        for items in (
-            lambda: crossref_search(row["title"]),
-            lambda: crossref_search(row["title"], field="title", author=None),
-            lambda: crossref_search(f"{row['title']} {row['venue']}", author=None),
-        ):
-            for item in items():
-                title = (item.get("title") or [""])[0]
-                if is_journal_article(item) and (
-                    similar(row["title"], title) >= TITLE_MATCH or matches_venue(item, row["venue"])
-                ):
-                    cache[key] = item
-                    break
-            time.sleep(0.2)
-            if cache[key]:
-                break
-    # Re-check cached hits so tightened filters apply to old entries too.
-    return cache[key] if is_journal_article(cache[key]) else None
-
-
-def build(scholar: list[dict], arxiv: list[dict], cache: dict, overrides: dict) -> tuple[list[dict], list[str]]:
+def build(
+    works: list[dict], arxiv: list[dict], patents: list[dict], cache: dict, overrides: dict
+) -> tuple[list[dict], list[str]]:
     excluded = {norm(t) for t in overrides.get("exclude", [])}
     arxiv_by_id = {p["arxiv"]: p for p in arxiv}
     arxiv_by_doi = {p["doi"]: p for p in arxiv if p["doi"]}
 
     journals: dict[str, dict] = {}  # doi -> entry
     preprints: dict[str, dict] = {}  # arxiv id -> entry
-    patents: list[dict] = []
-    applications: list[dict] = []
     dropped: list[str] = []
 
-    for rank, row in enumerate(scholar):
-        if not row["year"] or row["year"] < FIRST_YEAR:
+    for work in works:
+        if not work["year"] or work["year"] < FIRST_YEAR:
             continue
-        if norm(row["title"]) in excluded or SKIP_TITLE.search(row["title"]):
-            dropped.append(f"skip     {row['title']}")
-            continue
-
-        patent = PATENT_VENUE.match(row["venue"])
-        if patent:
-            key = f"patent|{row['id']}"
-            if key not in cache:
-                try:
-                    cache[key] = fetch_patent(row["id"])
-                except RuntimeError as exc:
-                    # Scholar now often puts detail pages behind a JavaScript "Verifying..."
-                    # check that scripts can't pass. Use the listing's author line instead and
-                    # leave the patent uncached so a later run can fill in the full list.
-                    print(f"warning: {exc}; using the Scholar listing authors", file=sys.stderr)
-                time.sleep(3)
-            kind, number = patent.group(1), patent.group(2).strip(",")
-            info = cache.get(key) or {"inventors": listing_names(row["authors"]), "url": ""}
-            authors = full_name_authors([n for n in info["inventors"] if n != "..."])
-            if "..." in info["inventors"]:
-                authors += ", et al."
-            entry = {
-                "year": row["year"],
-                "authors": authors,
-                "title": row["title"],
-                "journal": kind,
-                "patent": number,
-                "url": info["url"],
-                "yearLabel": row["year"],
-                "_rank": rank,
-            }
-            (applications if kind.endswith("App.") else patents).append(entry)
+        if norm(work["title"]) in excluded or SKIP_TITLE.search(work["title"]):
+            dropped.append(f"skip     {work['title']}")
             continue
 
-        arxiv_id = ARXIV_VENUE.search(row["venue"])
-        if arxiv_id:
-            paper = arxiv_by_id.get(arxiv_id.group(1))
-            if not paper:
-                dropped.append(f"no-arxiv {row['title']} ({arxiv_id.group(1)})")
-                continue
-            # A preprint whose arXiv record points at the published DOI becomes that article.
-            item = cache_doi(paper["doi"], cache) if paper["doi"] else None
-            if is_journal_article(item):
-                journals.setdefault(item["DOI"].lower(), {**journal_entry(item, row["year"]), "_rank": rank})
-            else:
-                preprints.setdefault(
-                    paper["arxiv"],
-                    {
-                        "year": row["year"],
-                        "authors": full_name_authors(paper["authors"]),
-                        "title": paper["title"],
-                        "journal": "arXiv",
-                        "arxiv": paper["arxiv"],
-                        "yearLabel": row["year"],
-                        "_rank": rank,
-                    },
-                )
+        item = cache_doi(work["doi"], cache) if work["doi"] else None
+        if is_journal_article(item):
+            entry = journals.setdefault(item["DOI"].lower(), {**journal_entry(item, work["year"]), "_date": work["date"]})
+            if work["arxiv"] and "arxiv" not in entry:
+                entry["arxiv"] = work["arxiv"]
             continue
 
-        item = resolve_crossref(row, cache)
-        if item:
-            journals.setdefault(item["DOI"].lower(), {**journal_entry(item, row["year"]), "_rank": rank})
+        paper = arxiv_by_id.get(work["arxiv"]) if work["arxiv"] else None
+        if not paper:
+            dropped.append(f"not-jrnl {work['title']} [{work['type']}, {work['doi'] or work['arxiv'] or work['id']}]")
+            continue
+        # A preprint whose arXiv record points at the published DOI becomes that article.
+        item = cache_doi(paper["doi"], cache) if paper["doi"] else published_version(paper, cache)
+        if is_journal_article(item):
+            journals.setdefault(
+                item["DOI"].lower(), {**journal_entry(item, work["year"]), "arxiv": paper["arxiv"], "_date": work["date"]}
+            )
         else:
-            dropped.append(f"not-jrnl {row['title']} [{row['venue']}]")
+            preprints.setdefault(
+                paper["arxiv"],
+                {
+                    "year": paper["year"],
+                    "authors": full_name_authors(paper["authors"]),
+                    "title": paper["title"],
+                    "journal": "arXiv",
+                    "arxiv": paper["arxiv"],
+                    "yearLabel": paper["year"],
+                    "_date": paper["date"],
+                },
+            )
 
     # Attach arXiv links to journal articles, and drop preprints that were published.
     for doi, entry in journals.items():
-        paper = arxiv_by_doi.get(doi) or best_arxiv_match(entry, arxiv)
+        paper = arxiv_by_id.get(entry.get("arxiv")) or arxiv_by_doi.get(doi) or best_arxiv_match(entry, arxiv)
         if paper:
             entry["arxiv"] = paper["arxiv"]
             if paper["arxiv"] in preprints:
@@ -445,24 +321,72 @@ def build(scholar: list[dict], arxiv: list[dict], cache: dict, overrides: dict) 
         if any(similar(pre["title"], j["title"]) >= PREPRINT_MATCH and same_first_author(pre, j) for j in journals.values()):
             dropped.append(f"merged   {preprints.pop(arxiv_id)['title']}")
 
-    # Like preprints, applications show only until a patent with that title is granted,
-    # and repeat filings (continuations) of the same application show once (newest).
-    for app in applications:
-        if any(similar(app["title"], p["title"]) >= TITLE_MATCH for p in patents):
-            dropped.append(f"granted  {app['title']}")
-        elif any(norm(app["title"]) == norm(p["title"]) for p in patents if p["journal"] == app["journal"]):
-            dropped.append(f"repeat   {app['title']}")
-        else:
-            patents.append(app)
+    patents, more = patent_entries(patents + overrides.get("patents", []), excluded)
+    dropped += more
 
     entries = list(journals.values()) + list(preprints.values()) + patents
     for entry in entries:
         if not entry.get("patent"):
             mark_equal_contribution(entry, cache)
     apply_edits(entries, overrides.get("edit", {}))
-    # Scholar lists newest first; keep that order within each year.
-    entries.sort(key=lambda e: (-int(e["year"]), e.pop("_rank")))
+    entries.sort(key=lambda e: (int(e["year"]), e.pop("_date")), reverse=True)
     return entries, dropped
+
+
+def patent_entries(entries: list[dict], excluded: set[str]) -> tuple[list[dict], list[str]]:
+    """Granted patents, plus applications that no granted patent with the same title covers.
+
+    Repeat filings (continuations) of one application show once (newest).
+    """
+    granted, applications, dropped = [], [], []
+    # The list is carried forward, so a patent added in the overrides is also in the old
+    # list after the first run; keep one copy of each number (the overrides one, listed last).
+    entries = list({(e["journal"], e["patent"]): e for e in entries}.values())
+    for entry in entries:
+        if norm(entry["title"]) in excluded:
+            continue
+        entry = {**entry, "_date": str(entry["year"])}
+        (applications if entry["journal"].endswith("App.") else granted).append(entry)
+    out = list(granted)
+    for app in sorted(applications, key=lambda e: -int(e["year"])):
+        if any(similar(app["title"], p["title"]) >= TITLE_MATCH for p in granted):
+            dropped.append(f"granted  {app['title']}")
+        elif any(norm(app["title"]) == norm(p["title"]) for p in out if p["journal"] == app["journal"]):
+            dropped.append(f"repeat   {app['title']}")
+        else:
+            out.append(app)
+    return out, dropped
+
+
+PUBLISHED_RECHECK_DAYS = 30
+
+
+def published_version(paper: dict, cache: dict) -> dict | None:
+    """The journal version of an arXiv preprint whose arXiv record has no DOI.
+
+    OpenAlex sometimes credits Amir only with the preprint record of a published paper,
+    so search Crossref by title. Misses are rechecked monthly while the preprint is recent.
+    """
+    key = f"pubof|{paper['arxiv']}"
+    today = datetime.date.today()
+    hit = cache.get(key)
+    if hit and (
+        hit["item"] or paper["year"] < today.year - 3
+        or (today - datetime.date.fromisoformat(hit["checked"])).days < PUBLISHED_RECHECK_DAYS
+    ):
+        return hit["item"]
+    params = {"query.title": paper["title"], "query.author": ARXIV_AUTHOR, "rows": "5",
+              "select": CROSSREF_FIELDS, "mailto": CROSSREF_MAILTO}
+    items = json.loads(get("https://api.crossref.org/works?" + urllib.parse.urlencode(params), API_UA))["message"]["items"]
+    first = first_family(full_name_authors(paper["authors"]))
+    match = next(
+        (i for i in items if is_journal_article(i) and similar(paper["title"], (i.get("title") or [""])[0]) >= PREPRINT_MATCH
+         and first_family(crossref_authors(i)) == first),
+        None,
+    )
+    cache[key] = {"item": match, "checked": today.isoformat()}
+    time.sleep(0.2)
+    return match
 
 
 def cache_doi(doi: str, cache: dict) -> dict | None:
@@ -588,15 +512,18 @@ def apply_edits(entries: list[dict], edits: dict) -> None:
 # --------------------------------------------------------------------------- write
 
 HEADER = """/**
- * Lab publications, generated from Google Scholar (Amir Safavi-Naeini, user={user})
- * by scripts/update-publications.py. Do not edit by hand: put fixes in
+ * Lab publications (Amir Safavi-Naeini), generated from OpenAlex, Crossref, arXiv, and
+ * Google Patents by scripts/update-publications.py. Do not edit by hand: put fixes in
  * scripts/publications-overrides.json and rerun the script.
  */
 window.PUBLICATIONS = """
 
 
 def render(entries: list[dict]) -> str:
-    return HEADER.format(user=SCHOLAR_USER) + json.dumps(entries, indent=2, ensure_ascii=False) + ";\n"
+    return HEADER + json.dumps(entries, indent=2, ensure_ascii=False) + ";\n"
+
+
+CACHE_KINDS = {"doi", "pubmed", "equal", "pubof"}
 
 
 def previous_count() -> int:
@@ -608,22 +535,23 @@ def previous_count() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="Print the result without writing files")
-    parser.add_argument("--verbose", action="store_true", help="List every dropped Scholar entry")
+    parser.add_argument("--verbose", action="store_true", help="List every dropped OpenAlex work and patent")
     args = parser.parse_args()
 
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     overrides = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
 
     try:
-        scholar = fetch_scholar()
+        works = fetch_openalex()
         arxiv = fetch_arxiv()
-        entries, dropped = build(scholar, arxiv, cache, overrides)
+        patents = previous_patents()
+        entries, dropped = build(works, arxiv, patents, cache, overrides)
     except Exception as exc:  # noqa: BLE001
         print(f"Update failed, leaving publications unchanged: {exc}", file=sys.stderr)
         return 1
 
     before = previous_count()
-    print(f"Scholar rows: {len(scholar)}; published: {len(entries)} (was {before}); dropped: {len(dropped)}")
+    print(f"OpenAlex works: {len(works)}; patents: {len(patents)}; published: {len(entries)} (was {before}); dropped: {len(dropped)}")
     if args.verbose:
         print("\n".join(sorted(dropped)))
     if before >= 50 and len(entries) < 0.8 * before:
@@ -634,6 +562,8 @@ def main() -> int:
         print(render(entries))
         return 0
     DATA_JS.write_text(render(entries))
+    # Drop entries left over from the old Google Scholar lookups.
+    cache = {k: v for k, v in cache.items() if k.split("|", 1)[0] in CACHE_KINDS}
     CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     return 0
 

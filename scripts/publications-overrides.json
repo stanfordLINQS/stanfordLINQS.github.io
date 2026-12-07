@@ -1,4 +1,37 @@
 {
   "exclude": [],
-  "edit": {}
+  "edit": {
+    "The role of resonance and bandgaps in high $k_\\textrm{eff}^2$ transducers": {
+      "title": "The role of resonance and bandgaps in high keff² transducers"
+    }
+  },
+  "patents": [
+    {
+      "year": 2024,
+      "authors": "A.H. Safavi-Naeini, M. Pechal, P. Arrangoiz-Arriola, E.A. Wollack",
+      "title": "Quantum acoustic processor",
+      "journal": "US Patent",
+      "patent": "12,021,507",
+      "url": "https://patents.google.com/patent/US12021507B2",
+      "yearLabel": 2024
+    },
+    {
+      "year": 2026,
+      "authors": "S.D. Mishra, R. Trivedi, J. Vuckovic, A.H. Safavi-Naeini",
+      "title": "Optimized quantum transduction",
+      "journal": "US Patent",
+      "patent": "12,699,912",
+      "url": "https://patents.google.com/patent/US12699912B2",
+      "yearLabel": 2026
+    },
+    {
+      "year": 2020,
+      "authors": "J.D. Witmer, P. Arrangoiz-Arriola, J.T. Hill, A.H. Safavi-Naeini, T.P. McKenna",
+      "title": "Doubly-resonant electro-optic conversion using a superconducting microwave resonator",
+      "journal": "US Patent",
+      "patent": "10,782,590",
+      "url": "https://patents.google.com/patent/US10782590B2",
+      "yearLabel": 2020
+    }
+  ]
 }
