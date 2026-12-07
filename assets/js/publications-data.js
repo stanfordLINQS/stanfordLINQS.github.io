@@ -6,6 +6,14 @@
 window.PUBLICATIONS = [
   {
     "year": 2026,
+    "authors": "M.F. Rawnak, D. Das, K. Multani, A.H. Safavi-Naeini, E. Nanni",
+    "title": "Degenerate Parametric Amplification in a Superconducting Millimeter-Wave Nanowire Resonator",
+    "journal": "arXiv",
+    "arxiv": "2612.05234",
+    "yearLabel": 2026
+  },
+  {
+    "year": 2026,
     "authors": "T. Rajabzadeh, A. Boulton-McKeehan, S. Bonkowsky, D.I. Schuster, A.H. Safavi-Naeini",
     "title": "A General Framework for Gradient-Based Optimization of Superconducting Quantum Circuits using Qubit Discovery as a Case Study",
     "journal": "Quantum",
@@ -32,6 +40,15 @@ window.PUBLICATIONS = [
       "M.P. Maksymowych",
       "K. Pezeshki"
     ]
+  },
+  {
+    "year": 2026,
+    "authors": "A.H. Safavi-Naeini, H.S. Stokowski, A.Y.K. Hwang",
+    "title": "Integrated Frequency Modulated Optical Parametric Oscillator Frequency Combs and Optical Spectroscopy using same",
+    "journal": "US Patent App.",
+    "patent": "19/469,109",
+    "url": "",
+    "yearLabel": 2026
   },
   {
     "year": 2026,
