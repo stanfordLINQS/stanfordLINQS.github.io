@@ -125,6 +125,7 @@ def fetch_scholar() -> list[dict]:
                 {
                     "id": html.unescape(link.group(1)),
                     "title": clean(link.group(2)),
+                    "authors": clean(gray[0]) if gray else "",
                     "venue": clean(gray[1]) if len(gray) > 1 else "",
                     "year": int(year.group(1)) if year and year.group(1) else None,
                 }
@@ -153,12 +154,26 @@ def fetch_patent(scholar_id: str) -> dict:
         )
     }
     if "Inventors" not in fields:
-        raise RuntimeError(f"Scholar patent page {scholar_id} has no inventors (likely a CAPTCHA page)")
+        raise RuntimeError(f"Scholar patent page {scholar_id} has no inventors (likely a CAPTCHA or verification page)")
     link = re.search(r'class="gsc_oci_title_link" href="([^"]+)"', page)
     return {
         "inventors": [n.strip() for n in fields["Inventors"].split(",") if n.strip()],
         "url": html.unescape(link.group(1)) if link else "",
     }
+
+
+def listing_names(line: str) -> list[str]:
+    """Split a Scholar listing author line ("AH Safavi-Naeini, HS Stokowski, ...").
+
+    Scholar runs initials together ("AH"); space them out ("A H") so initials() keeps each one.
+    """
+    names = []
+    for name in (n.strip() for n in line.split(",")):
+        if name:
+            words = name.split()
+            given = [" ".join(w) if w.isalpha() and w.isupper() and len(w) <= 4 else w for w in words[:-1]]
+            names.append(" ".join(given + words[-1:]))
+    return names
 
 
 def fetch_arxiv() -> list[dict]:
@@ -362,16 +377,26 @@ def build(scholar: list[dict], arxiv: list[dict], cache: dict, overrides: dict) 
         if patent:
             key = f"patent|{row['id']}"
             if key not in cache:
-                cache[key] = fetch_patent(row["id"])
+                try:
+                    cache[key] = fetch_patent(row["id"])
+                except RuntimeError as exc:
+                    # Scholar now often puts detail pages behind a JavaScript "Verifying..."
+                    # check that scripts can't pass. Use the listing's author line instead and
+                    # leave the patent uncached so a later run can fill in the full list.
+                    print(f"warning: {exc}; using the Scholar listing authors", file=sys.stderr)
                 time.sleep(3)
             kind, number = patent.group(1), patent.group(2).strip(",")
+            info = cache.get(key) or {"inventors": listing_names(row["authors"]), "url": ""}
+            authors = full_name_authors([n for n in info["inventors"] if n != "..."])
+            if "..." in info["inventors"]:
+                authors += ", et al."
             entry = {
                 "year": row["year"],
-                "authors": full_name_authors(cache[key]["inventors"]),
+                "authors": authors,
                 "title": row["title"],
                 "journal": kind,
                 "patent": number,
-                "url": cache[key]["url"],
+                "url": info["url"],
                 "yearLabel": row["year"],
                 "_rank": rank,
             }
