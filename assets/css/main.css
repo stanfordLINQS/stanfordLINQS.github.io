@@ -208,6 +208,13 @@ p { margin: 0 0 1.5em 0; }
   display: inline-block;
 }
 
+/* Tighter spacing keeps the seven links on the logo's row on narrower laptop screens. */
+@media screen and (max-width: 1240px) {
+  #nav a {
+    margin-left: 0.8em;
+  }
+}
+
 #nav a::after {
   content: "";
   position: absolute;
@@ -463,6 +470,7 @@ h1.page-title {
 #people-content,
 #research_summary,
 #research-area-content,
+#courses-content,
 #contact-content {
   padding: 2.5em 0 4em;
 }
@@ -838,6 +846,52 @@ h3.news-title {
 
 .person-email:hover {
   border: none;
+}
+
+/* Courses page */
+.courses-intro {
+  max-width: 48em;
+  margin-bottom: 2.5em;
+}
+
+.course {
+  max-width: 48em;
+  margin-bottom: 3em;
+  scroll-margin-top: 1em;
+}
+
+.course h2 {
+  font-size: 1.5em;
+  margin: 0 0 0.25em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid #eee;
+}
+
+.course-meta {
+  margin: 0.5em 0 0.75em;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.course p {
+  line-height: 1.65;
+  margin-bottom: 0.75em;
+}
+
+.course .course-meta {
+  line-height: 1.5;
+}
+
+.course-notes-modules {
+  font-weight: 500;
+  color: #444;
+}
+
+.course-links {
+  font-weight: 700;
 }
 
 /* Contact page */

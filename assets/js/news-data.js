@@ -4,13 +4,26 @@
 // sorted newest first. Fields:
 //   id       short unique slug, used for news.html#id links
 //   date     "YYYY-MM-DD", or "YYYY-MM" when only the month is known
-//   tag      "Paper", "Award", "Event", or "Press"
+//   tag      "Paper", "Award", "Event", "Press", or "Teaching"
 //   title    headline (plain text)
 //   summary  one to three sentences (may use <em> for journal names)
 //   links    optional [{ label, url }]
 //   coverage optional [{ label, url }], press stories shown as "In the news"
 //   image    optional { src, alt, caption }
 window.NEWS = [
+  {
+    id: "quantum-hardware-course-notes-2026",
+    date: "2026-12-05",
+    tag: "Teaching",
+    title: "Quantum Hardware course notes are online as an interactive course",
+    summary:
+      "Amir Safavi-Naeini's lecture notes for AP203 (Atoms, Fields and Photons) and AP228 (Quantum Hardware), written over about ten years of teaching, are now a free interactive course. Its 47 modules run from quantum states and harmonic oscillators to fields, circuits, measurement, noise and amplifiers, with figures, derivation panels, more than 50 labs, and exercises with hints and solutions. It runs in the browser, with no account or install.",
+    links: [
+      { label: "Quantum Hardware course", url: "https://linqs.stanford.edu/EducationalModules/2026_QuantumHardware/" },
+      { label: "Release notes", url: "https://linqs.stanford.edu/EducationalModules/release-notes/quantum-hardware.html" },
+      { label: "Courses page", url: "courses.html" },
+    ],
+  },
   {
     id: "ethan-rosenfeld-mics-award-2026",
     date: "2026-10",
