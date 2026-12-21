@@ -6,6 +6,18 @@
 window.PUBLICATIONS = [
   {
     "year": 2026,
+    "authors": "L. Qi, D. Dean, Z. Wang, E. Rosenfeld, T. Park, V. Baid, G. Multani, Y. Zhao, S. Robison, Y. Chung, L. Mandyam, M.M. Fejer, A. Safavi-Naeini",
+    "title": "Ultra-efficient fiber-to-chip coupler enabled by low-loss mode converters on thin-film lithium niobate",
+    "journal": "arXiv",
+    "arxiv": "2612.29538",
+    "yearLabel": 2026,
+    "equalContribution": [
+      "L. Qi",
+      "D. Dean"
+    ]
+  },
+  {
+    "year": 2026,
     "authors": "M.F. Rawnak, D. Das, K. Multani, A.H. Safavi-Naeini, E. Nanni",
     "title": "Degenerate Parametric Amplification in a Superconducting Millimeter-Wave Nanowire Resonator",
     "journal": "arXiv",

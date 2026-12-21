@@ -20315,6 +20315,10 @@
   "Kaveh Pezeshki"
  ],
  "equal|2612.05234": [],
+ "equal|2612.29538": [
+  "Luke Qi",
+  "Devin Dean"
+ ],
  "pubmed|10.1002/adom.202502355": {
   "checked": "2026-12-07",
   "found": false,
@@ -21022,6 +21026,10 @@
  },
  "pubof|2612.05234": {
   "checked": "2026-12-07",
+  "item": null
+ },
+ "pubof|2612.29538": {
+  "checked": "2026-12-21",
   "item": null
  }
 }
